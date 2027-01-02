@@ -2,19 +2,19 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[brazilian]{babel}
-\usepackage[left=0.55in,top=0.32in,right=0.55in,bottom=0.32in]{geometry}
+\usepackage[left=0.52in,top=0.34in,right=0.52in,bottom=0.34in]{geometry}
 \usepackage{titlesec}
 \usepackage{enumitem}
-\usepackage{hyperref}
-\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
 \usepackage{charter}
+\usepackage{needspace}
 
 % Section formatting
-\titleformat{\section}{\large\bfseries\uppercase}{}{0em}{}[\titlerule]
+\titleformat{\section}{\large\bfseries\MakeUppercase}{}{0em}{}[\titlerule]
 \titlespacing{\section}{0pt}{4pt}{2pt}
 
 % Itemize formatting
-\setlist[itemize]{leftmargin=0.16in, labelsep=0.08in, topsep=1pt, itemsep=1.2pt, parsep=0pt}
+\setlist[itemize]{leftmargin=0.16in, labelsep=0.08in, topsep=1pt, itemsep=1.1pt, parsep=0pt}
 
 \pagestyle{empty}
 
@@ -24,7 +24,7 @@
 \begin{center}
     {\huge \textbf{João Victor Mendes}} \\
     \vspace{2pt}
-    {\large Site Reliability \& Production Support Engineer | Cloud \textperiodcentered{} Observabilidade \textperiodcentered{} Database Reliability} \\
+    {\large Site Reliability Engineer (SRE) | AWS · Kubernetes · Database Reliability \& Observabilidade} \\
     \vspace{1.5pt}
     \href{https://linkedin.com/in/mendes-victor}{linkedin.com/in/mendes-victor} | \href{https://github.com/victormends}{github.com/victormends} | \href{mailto:j.victor8@hotmail.com}{j.victor8@hotmail.com} | +55 (41) 99593-8387 \\
     União da Vitória, PR, Brasil (\mbox{UTC-3})
@@ -32,77 +32,83 @@
 
 % Resumo Profissional
 \section{Resumo Profissional}
-Engenheiro de Confiabilidade (SRE) e Suporte de Produção com \textasciitilde{}4 anos sustentando 500+ ambientes corporativos de banco de dados (1.500+ usuários) e plataformas cloud FinTech/IA em AWS e Kubernetes (incluindo cargas LLM no Bedrock). Focado em PostgreSQL e Aurora MySQL, triagem de saturação, engenharia de detecção (Terraform/NRQL) e resposta a incidentes \mbox{P1/P2}. Autor e operador de \href{https://rioiguacu.jornalocomercio.com}{rioiguacu.jornalocomercio.com} (>3,28M registros, 2,7M+ requisições, pico de 43k req/h em VPS Linux de 4 GB).
+Site Reliability \& Database Reliability Engineer (4+ anos em cloud, Linux e operação de bancos de dados) focado em infraestrutura AWS de alta disponibilidade (EKS, Aurora MySQL, ElastiCache Redis), internals de PostgreSQL e observabilidade em nuvem. Histórico sustentando 500+ ambientes corporativos de banco (1.500+ usuários) e plataforma FinTech/IA distribuída via resposta a incidentes \mbox{P1/P2}, engenharia de detecção (Terraform/NRQL) e contribuição upstream em OpenTelemetry (Go). Autor e operador de plataforma hidrológica pública (\href{https://rioiguacu.jornalocomercio.com}{rioiguacu.jornalocomercio.com}: >3,28M registros, 2,7M+ requisições, pico de 43k req/h).
 
 % Habilidades Técnicas
 \section{Habilidades Técnicas}
 \begin{itemize}
-    \item \textbf{Bancos de Dados \& Dados:} PostgreSQL (WAL, slots de replicação, tabelas \texttt{unlogged}, \texttt{pg\_class}/\texttt{pg\_toast}, \mbox{\texttt{pg\_hba.conf}} \mbox{SCRAM-SHA-256}, \mbox{\texttt{EXPLAIN ANALYZE}}), AWS Aurora MySQL (Performance Insights, limites de conexão, RDS Proxy), Firebird, SQL, PL/pgSQL.
-    \item \textbf{Cloud, Linux \& Containers:} AWS (RDS/Aurora, ElastiCache Redis, EC2, EKS, Bedrock, SSM, CloudFront, Route 53, ACM), Kubernetes (Karpenter, ArgoCD GitOps, \mbox{\texttt{topologySpreadConstraints}}), Docker, Linux (\texttt{systemd}, diagnóstico de boot/rede), Nginx.
-    \item \textbf{Observabilidade, IaC \& Incident Ops:} New Relic (NRQL, API NerdGraph, alertas compostos e deadman watchdogs), AWS CloudWatch Metric Streams, Terraform, Resposta a Incidentes \mbox{P1/P2}, \mbox{Post-Mortem/RCA} (ITIL) \& Runbooks.
-    \item \textbf{Programação \& Automação:} Python, Bash, PowerShell, Apache Airflow, Playwright (E2E), Git.
-    \item \textbf{Idiomas:} Inglês --- Proficiência Profissional de Trabalho \textit{(documentação técnica, resposta a incidentes e RCAs com fornecedores EUA/Europa)} \textperiodcentered{} Português \textit{(Nativo)}.
+    \item \textbf{Bancos de Dados \& Cache:} PostgreSQL (WAL, slots de replicação, tabelas \texttt{unlogged}, \texttt{pg\_class}/\texttt{pg\_toast}, \mbox{\texttt{pg\_hba.conf}} \mbox{SCRAM-SHA-256}, \mbox{\texttt{EXPLAIN ANALYZE}}), AWS Aurora MySQL (Performance Insights, RDS Proxy), Redis (ElastiCache), Firebird, SQL, PL/pgSQL.
+    \item \textbf{Cloud, Linux \& Containers:} AWS (RDS/Aurora, ElastiCache, EKS, ECS, EC2, IAM, EKS Pod Identity, CloudTrail, SSM Parameter Store/Session Manager, CloudFront, Route 53, ACM), Kubernetes (Karpenter, KEDA, ArgoCD GitOps, \mbox{\texttt{topologySpreadConstraints}}), Docker, Linux (\texttt{systemd}, \texttt{/etc/fstab}, diagnóstico de boot/rede), Nginx.
+    \item \textbf{Observabilidade, IaC \& Incident Ops:} OpenTelemetry (OTel Collector), New Relic (NRQL, API NerdGraph, deadman watchdogs), AWS CloudWatch Metric Streams, Terraform, Resposta a Incidentes \mbox{P1/P2}, \mbox{Post-Mortem/RCA} \& Runbooks.
+    \item \textbf{Programação \& Automação:} Python, Go, Bash, PowerShell, Apache Airflow, Playwright (E2E), Git.
+    \item \textbf{Idiomas:} Inglês --- Proficiência Profissional \textit{(RCAs com fornecedores EUA/Europa, documentação técnica e resposta a incidentes diárias)} · Português \textit{(Nativo)}.
 \end{itemize}
 
 % Experiência Profissional
 \section{Experiência Profissional}
 
+\needspace{6\baselineskip}
 \textbf{Monest} | Fintech de Recuperação de Crédito e Plataforma de IA \hfill \mbox{Ago 2026 -- Atual} \\
-\textit{Site Reliability \& Production Support Engineer} \hfill Remoto, Brasil
+\textit{Site Reliability Engineer (SRE / Operações em Produção)} \hfill Remoto, Brasil
 
-Atuação em time enxuto de SRE com triagem de incidentes \mbox{P1/P2}, observabilidade em nuvem e entregas em produção via Terraform/GitOps revisadas por PR.
+Time enxuto de SRE responsável por incidentes \mbox{P1/P2}, observabilidade em nuvem, guardrails Terraform/NRQL e confiabilidade Kubernetes/GitOps.
 \begin{itemize}[topsep=1.5pt]
-    \item \textbf{Engenharia de Detecção (New Relic, Terraform):} Reduziu em 84\% aberturas em produção de CPU das réplicas Aurora (2,5 para 0,4/dia em 24 dias) via políticas Terraform/NRQL em dois níveis; auditou centenas de condições via NerdGraph para implantar alertas por sessões distintas e watchdog deadman em produção.
-    \item \textbf{Banco de Dados \& Telemetria de Cache (Aurora MySQL, Redis, CloudWatch):} Reduziu em \textasciitilde{}95\% a contagem estimada de séries métricas do Redis via allowlists de CloudWatch Metric Streams em Terraform (em produção desde nov 2026, capturando alerta real de pressão de memória); conduziu \mbox{post-mortem} de OOM no Redis e diagnosticou Aurora via Performance Insights para calibrar limites de conexão e desenhar pooling com RDS Proxy.
-    \item \textbf{Recuperação de Host \& Confiabilidade Linux (EC2, SSM, systemd, Airflow):} Validou \mbox{auto-recuperação} de 13/13 contêineres em reboot em produção após restaurar exaustão de disco raiz via AWS SSM sob IAM de menor privilégio; corrigiu queda silenciosa do scheduler e padronizou \texttt{systemd} (\mbox{\texttt{After=network-online.target}}, \texttt{nofail}) com alertas \texttt{OnFailure} no Slack em 10 serviços.
-    \item \textbf{EKS GitOps HA \& Infraestrutura de IA (Kubernetes, Karpenter, ArgoCD, Bedrock):} Eliminou \mbox{co-alocação} em nó único em EKS Spot (zero alertas de \texttt{No Replica} \mbox{pós-merge}) via ArgoCD GitOps (\mbox{\texttt{topologySpreadConstraints}} \mbox{\texttt{DoNotSchedule}}, HA com 2 réplicas); migrou cargas de LLM gateway para task roles IAM do AWS Bedrock e padronizou fluxos de \mbox{post-mortem} sem culpa.
+    \item \textbf{Engenharia de Detecção (New Relic, Terraform):} Reduziu em 84\% os disparos de CPU das réplicas Aurora (2,5 para 0,4/dia em 24 dias) via políticas Terraform/NRQL em dois níveis; auditou condições via NerdGraph criando alertas por sessões distintas (62\% menos disparos em backtesting) e watchdog deadman para Airflow (\textasciitilde{}2h para \textasciitilde{}10 min de MTTD em replay).
+    \item \textbf{Telemetria de Banco \& Cache (Aurora, Redis, CloudWatch):} Reduziu em \textasciitilde{}95\% as séries estimadas do Redis via allowlists de CloudWatch Metric Streams em Terraform (preservando alertas em tempo real de pressão de memória desde nov 2026); conduziu \mbox{post-mortem} de OOM no Redis e calibrou pools por serviço e design de RDS Proxy via Performance Insights.
+    \item \textbf{Recuperação Linux (EC2, SSM, systemd, Airflow):} Remediou exaustão de disco raiz em EC2 via SSM (IAM de menor privilégio; 13/13 contêineres auto-recuperados em reboot); corrigiu queda do scheduler Airflow mascarada por health check raso, configurou \texttt{systemd} \mbox{\texttt{Wants=}}/\mbox{\texttt{After=network-online.target}}, \texttt{nofail} no \texttt{/etc/fstab} e alertas \texttt{OnFailure} no Slack (10 serviços).
+    \item \textbf{EKS / GitOps HA \& Escalonamento (Kubernetes, ArgoCD, KEDA):} Eliminou \mbox{co-alocação} em nó único no EKS Spot (zero alertas \texttt{No Replica}) via ArgoCD \mbox{\texttt{topologySpreadConstraints}} (\mbox{\texttt{DoNotSchedule}}, 2 réplicas) e escalou em +33\% o gateway LLM diurno via KEDA (15 para 20 pods, validado contra teto do RDS e folga Karpenter ARM64).
+    \item \textbf{IAM Keyless \& Guardrails (IAM, ECS, EKS, Terraform):} Resolveu EKS Pod Identity para AWS SES, endureceu módulos Terraform de task role ECS para acesso keyless ao Bedrock (bloqueando políticas wildcard \texttt{"*"}) e restringiu permissões temporárias de CI/CD via condições IAM \texttt{aws:userid} (derivadas do CloudTrail \texttt{principalId}).
 \end{itemize}
 
-\newpage
-\textbf{Pedroso Automação} | ERP SaaS de Conformidade Fiscal B2B \hfill \mbox{Jun 2024 -- Ago 2026} \\
+\vspace{2.5pt}
+\needspace{12\baselineskip}
+\textbf{Pedroso Automação} | ERP SaaS de Conformidade Fiscal B2B \hfill \mbox{Jun 2024 -- Jul 2026} \\
 \textit{Engenheiro de Suporte Técnico \mbox{L2/L3}} \hfill União da Vitória, PR
 
-Sustentação de ERP SaaS fiscal B2B de alto impacto (500+ ambientes, 1.500+ usuários finais, 80+ chamados semanais \mbox{L2/L3} em rotações solo) e resolução de incidentes \mbox{P1/P2}.
+Sustentação de ERP SaaS fiscal B2B (500+ ambientes, 1.500+ usuários finais, 80+ chamados semanais em rotações solo) e incidentes \mbox{P1/P2}.
 \begin{itemize}[topsep=1.5pt]
-    \item \textbf{Retenção de WAL \& Guardrails de Replicação:} Rastreou exaustão recorrente de disco na frota até slots órfãos em \mbox{\texttt{pg\_replication\_slots}}; automatizou limpeza de slots parados (>2GB ou >30 min inativos) e aplicou \mbox{\texttt{max\_slot\_wal\_keep\_size}} no PG13+, eliminando recorrências nos ambientes adotados.
-    \item \textbf{Padronização de Frota \& Recuperação \mbox{pós-Crash} (PostgreSQL):} Reduziu recuperação de host com 30 bancos de \textasciitilde{}3h para <5 min (startup paralelo em ondas, limpeza de \mbox{\texttt{postmaster.pid}} órfão e validação prévia de WAL), automatizou provisionamento (2h para 7 min, \textasciitilde{}3 servidores/semana) e aplicou hardening em \mbox{\texttt{pg\_hba.conf}} (\mbox{SCRAM-SHA-256} padrão).
-    \item \textbf{Diagnóstico de Crescimento \& Otimização de Restore (PostgreSQL):} Auditou catálogos \texttt{pg\_class}/\texttt{pg\_toast} rastreando crescimento anômalo de \textasciitilde{}1GB/mês em tabelas de auditoria (automatizando expurgo) e reduziu restores de 17 para 7 min com \mbox{\texttt{pg\_restore -j~4}} em diretório e tuning por sessão.
-    \item \textbf{Pipeline ETL de 70M de Registros \& Recuperação Legada:} Projetou pipeline autônomo em PL/pgSQL com tabelas \texttt{unlogged} sobre dataset governamental de 15GB+ (70M+ registros, \mbox{-60\%} de tempo: \textasciitilde{}4h para \textasciitilde{}1h30) e realizou engenharia reversa de banco Firebird sem documentação recuperando 20 anos de histórico (10.000+ itens, zero perda).
-    \item \textbf{Runbooks \& Triagem Assistida por LLM:} Elaborou 20+ runbooks ITIL para autonomia N1 e implementou triagem via LLM reduzindo o tempo de diagnóstico de 30+ para <5 min.
+    \item \textbf{Retenção de WAL \& Guardrails de Replicação:} Rastreou exaustão de disco até slots órfãos em \mbox{\texttt{pg\_replication\_slots}}; automatizou expurgo de slots inativos (>2GB ou >30 min sem consumidor) e aplicou \mbox{\texttt{max\_slot\_wal\_keep\_size}} no PG13+, evitando recorrências onde adotado.
+    \item \textbf{Provisionamento \& Recuperação \mbox{pós-Crash} (PostgreSQL):} Automatizou provisionamento (2h para 7 min, \textasciitilde{}3/semana), aplicou hardening em \mbox{\texttt{pg\_hba.conf}} (\mbox{SCRAM-SHA-256} padrão, MD5 por IP para legado) e reduziu recuperação de host com 30 instâncias de \textasciitilde{}3h para <5 min via startup paralelo em ondas, limpeza de \mbox{\texttt{postmaster.pid}} após confirmar processo morto e validação de WAL.
+    \item \textbf{Crescimento de Storage \& Restore (PostgreSQL):} Auditou catálogos \texttt{pg\_class}/\texttt{pg\_toast} rastreando \textasciitilde{}1GB/mês de crescimento a logs de auditoria serializados (expurgo automatizado) e reduziu restores de 17 para 7 min com \mbox{\texttt{pg\_restore -j~4}} e tuning por sessão.
+    \item \textbf{Pipeline ETL de 70M de Registros:} Projetou pipeline em PL/pgSQL e PowerShell para dataset de 15GB+ (70M+ registros) com tabelas \texttt{unlogged} e pré-limpeza paralela, reduzindo o tempo em 60\% (\textasciitilde{}4h para \textasciitilde{}1h30).
+    \item \textbf{Recuperação Legada (Firebird):} Protegeu 10.000+ itens ativos ao fazer engenharia reversa de banco sem documentação (análise assistida por IA, validada contra saldos contábeis), reprocessando 20 anos de logs sem perda de dados.
+    \item \textbf{Runbooks \& Triagem com LLM:} Elaborou 20+ runbooks para autonomia N1 e triagem via LLM com schemas sanitizados e regras fiscais (diagnóstico de 30+ para <5 min).
 \end{itemize}
 
-\vspace{3pt}
+\vspace{2.5pt}
+\needspace{6\baselineskip}
 \textbf{Girafa Comunicação Interativa} | Agência Digital \hfill \mbox{Set 2022 -- Abr 2024} \\
 \textit{AWS Support Engineer | Infraestrutura Cloud \& Aplicações Web} \hfill Remoto, Brasil
 
 Sustentação de infraestrutura AWS e suporte técnico para \textasciitilde{}60 domínios corporativos em equipe multidisciplinar.
 \begin{itemize}[topsep=1.5pt]
-    \item \textbf{Operações Cloud AWS, DNS \& Releases:} Administrou EC2, RDS MySQL 8, CloudFront, ACM e Route 53 com registradores externos (Registro.br, Locaweb); executou 15+ migrações de zonas DNS com redução prévia de TTL e zero indisponibilidade reportada de \mbox{web/e-mail}, isolou falhas entre CDN, DNS e autenticação (SPF, DKIM, DMARC) e coordenou deploys em etapas via Git.
-    \item \textbf{Resposta a Incidente de Segurança \& Interlocução Internacional:} Auditou commits Git, perfis de CMS e logs de acesso para isolar vetor de ataque, contendo o incidente em <24h da detecção via revogação de sessões e rotação de credenciais em 10+ ambientes; atuou como interlocutor técnico em inglês com fornecedores nos EUA e Europa.
+    \item \textbf{AWS Cloud, DNS \& Releases:} Administrou EC2, RDS MySQL 8, CloudFront, ACM e Route 53 (Registro.br, Locaweb); executou 15+ migrações de zonas DNS (redução de TTL, zero queda reportada), isolou falhas \mbox{CDN/DNS/SPF/DKIM/DMARC} e coordenou deploys via Git.
+    \item \textbf{Resposta a Incidente \& Interlocução:} Auditou commits Git, perfis CMS e logs para conter ataque em <24h via revogação de sessões e rotação de credenciais em 10+ ambientes; atuou como interlocutor técnico em inglês com fornecedores EUA/Europa.
 \end{itemize}
 
-% Projetos de Engenharia em Produção
-\section{Projetos de Engenharia em Produção}
+% Projetos em Produção & Open Source
+\section{Projetos em Produção \& Open Source}
 
+\needspace{5\baselineskip}
 \textbf{Monitoramento do Rio Iguaçu} | Plataforma Hidrológica \& Simulação de Cheias \hfill \mbox{Jun 2026 -- Atual} \\
 \textit{Autor e operador (em produção desde Set 2026)} \hfill \href{https://rioiguacu.jornalocomercio.com}{rioiguacu.jornalocomercio.com}
 \begin{itemize}[topsep=1.5pt]
-    \item \textbf{Telemetria Multifonte \& Integridade de Dados:} Pipeline autônomo (\texttt{systemd} timer a cada 15 min) integrando 5 estações telemétricas da bacia e séries da ANA (desde 1930), Copel e ONS (>3,28M de registros imutáveis), com validação estrita de schema e frescor que isola quebras de upstream sem corromper o histórico.
-    \item \textbf{Confiabilidade sob Pico \& Entrega Hardened:} Atendeu 2,7M+ requisições e absorveu pico de 43k req/h durante cheia (>20x basal) sem indisponibilidade registrada em VPS de 4 GB RAM / 2 vCPUs usando GeoJSON \mbox{pré-computado} no Nginx (\mbox{ETag/Cache-Control}) e \texttt{singleflight} no backend Python; sustentado por 120+ releases imutáveis, rollback por symlink, testes E2E (Playwright) e isolamento \texttt{systemd} (\mbox{\texttt{ProtectSystem=strict}}).
+    \item \textbf{Telemetria Multifonte \& Integridade:} Pipeline autônomo (\texttt{systemd} timer 15 min) integrando 5 estações telemétricas com ANA (desde 1930), Copel e ONS (>3,28M registros imutáveis), com checks de schema e frescor que isolam quebras de upstream.
+    \item \textbf{Confiabilidade sob Pico \& Hardening:} Atendeu 2,7M+ requisições e absorveu pico de 43k req/h (>20x basal) sem queda registrada em VPS 4 GB RAM / 2 vCPUs via GeoJSON \mbox{pré-computado} no Nginx (\mbox{ETag/Cache-Control}) e Python \texttt{singleflight}; 120+ releases imutáveis, rollback por symlink, Playwright E2E e sandboxing \texttt{systemd} (\mbox{\texttt{ProtectSystem=strict}}).
 \end{itemize}
 
 \vspace{2pt}
-\textbf{Ferramentas Open-Source \& Verificadas em CI} \hfill \href{https://github.com/victormends}{github.com/victormends}
+\needspace{4\baselineskip}
+\textbf{OpenTelemetry Collector Contrib} | Contribuidor Upstream (Go, CNCF) \hfill \href{https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/55050}{PR \#55050 (Merged, Dez 2026)}
 \begin{itemize}[topsep=1.5pt]
-    \item \href{https://github.com/victormends/pg-linux-diagnostics}{\texttt{pg-linux-diagnostics}}: Diagnóstico PG16 somente leitura e guardrail de WAL slot (caso de tuning: 1.924 para 52 blocos de buffer) em Docker CI.
-    \item \href{https://github.com/victormends/terraform-sre-observability-guardrails}{\texttt{terraform-sre-observability-guardrails}}: Políticas NRQL deadman/sessão em Terraform, allowlists CloudWatch e manifestos EKS Spot HA.
-    \item \href{https://github.com/victormends/linux-bounded-service-ops}{\texttt{linux-bounded-service-ops}} \& \href{https://github.com/victormends/llm-resilience-gateway}{\texttt{llm-resilience-gateway}}: Ops \texttt{systemd}/singleflight (Rio Iguaçu) e proxy LLM em Node.js com circuit breakers.
+    \item \textbf{Confiabilidade JSON no Exporter ClickHouse:} Corrigiu falhas de serialização de lotes com floats não finitos (\texttt{NaN}, \texttt{\textpm Inf}) sob \texttt{json: true} via serialização recursiva para strings OTLP JSON e testes em logs, spans, eventos e links (\texttt{+211/-9} linhas, 5 arquivos).
 \end{itemize}
 
-% Formação e Prêmios
-\section{Formação \& Prêmios}
+% Formação, Badges & Prêmios
+\section{Formação, Badges \& Prêmios}
 \textbf{FGV} --- Ciência de Dados \& Economia \textit{(4 semestres, bolsa integral por mérito nacional, \mbox{2020--2022})} \hfill Rio de Janeiro, Brasil \\
 \textbf{IFPR} --- Análise e Desenvolvimento de Sistemas \textit{(3 semestres concluídos, \mbox{2023--2024})} \hfill União da Vitória, Brasil \\
+\textbf{Treinamentos \& Badges Digitais:} AWS Knowledge \textit{(Amazon EKS, Networking Core)} · New Relic Verified Foundation \textit{(NVF)} · Linux Foundation \textit{(LFS148 OpenTelemetry, LFS146 Cilium)} \\
 \textbf{Prêmios:} Medalha de Prata na OBMEP \textit{(2016, top 0,01\% entre 18M+ participantes no país)}
 
 \end{document}
